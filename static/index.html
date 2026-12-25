@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MomentCraft — Capture it. Craft it. Share it.</title>
+  <link rel="icon" type="image/svg+xml" href="/static/favicon.svg?v=5" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css?v=5" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="/static/logo-icon.svg?v=5" alt="MomentCraft logo" class="brand-logo" />
+      <div>
+        <div class="brand-name"><span class="bn-dark">Moment</span><span class="bn-coral">Craft</span></div>
+        <div class="brand-sub">Capture it. Craft it. Share it.</div>
+      </div>
+    </div>
+
+    <div class="stepper" id="stepper" aria-label="Wizard progress">
+      <button type="button" class="stepper-item active" data-goto="1">
+        <span class="s-dot">1</span><span class="s-text">Media</span>
+      </button>
+      <div class="s-line"></div>
+      <button type="button" class="stepper-item" data-goto="2">
+        <span class="s-dot">2</span><span class="s-text">Occasion</span>
+      </button>
+      <div class="s-line"></div>
+      <button type="button" class="stepper-item" data-goto="3">
+        <span class="s-dot">3</span><span class="s-text">Details</span>
+      </button>
+      <div class="s-line"></div>
+      <button type="button" class="stepper-item" data-goto="4">
+        <span class="s-dot">4</span><span class="s-text">Platforms</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <form id="generatorForm" class="wizard-card">
+      <div class="step-meta-bar" id="stepMetaBar">
+        <span id="stepCounter">Step 1 of 4</span>
+        <div class="mini-track"><div class="mini-fill" id="miniFill" style="width: 25%"></div></div>
+      </div>
+
+      <!-- STEP 1: Media Source -->
+      <section class="wizard-step active" data-step="1">
+        <div class="step-title-block">
+          <h1>Add your photos &amp; videos</h1>
+          <p>Paste a public Google Drive link, upload files from your device, or try the sample album.</p>
+        </div>
+
+        <div class="source-tabs" role="tablist">
+          <button type="button" class="source-tab active" data-source="drive">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+            <span>Google Drive Link</span>
+          </button>
+          <button type="button" class="source-tab" data-source="upload">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            <span>Upload Files</span>
+          </button>
+          <button type="button" class="source-tab" data-source="sample" id="sampleTab">
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            <span>Sample Album</span>
+          </button>
+        </div>
+
+        <div id="panel-drive" class="source-panel active">
+          <label class="field-label" for="driveUrl">Public Google Drive Folder or File URL</label>
+          <input
+            type="url"
+            id="driveUrl"
+            class="text-input input-lg"
+            placeholder="https://drive.google.com/drive/folders/1AbC..."
+          />
+          <p class="hint">
+            In Google Drive: right-click folder &rarr; <strong>Share</strong> &rarr; set access to
+            <strong>"Anyone with the link can view"</strong>.
+          </p>
+        </div>
+
+        <div id="panel-upload" class="source-panel">
+          <label class="dropzone" id="dropzone" for="fileInput">
+            <input type="file" id="fileInput" multiple accept="image/*,video/*,.heic,.HEIC,.mov,.mp4" hidden />
+            <div class="drop-icon-wrap">
+              <svg class="icon-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div class="drop-title">Drop photos or videos here, or click to browse</div>
+            <div class="drop-sub" id="fileCount">Supports JPG, PNG, HEIC, WEBP, MP4 &amp; MOV</div>
+          </label>
+        </div>
+
+        <div id="panel-sample" class="source-panel">
+          <div class="sample-box">
+            <div>
+              <strong>Convocation 2026 Demo Album</strong>
+              <p id="sampleSummary">Includes ready-to-test photos &amp; videos from this project.</p>
+            </div>
+            <span class="sample-chip">Ready</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 2: Occasion & Theme -->
+      <section class="wizard-step" data-step="2">
+        <div class="step-title-block">
+          <h1>What’s the occasion?</h1>
+          <p>We’ll auto-fill matching colors, headings, and captions for your next step.</p>
+        </div>
+
+        <div id="occasionGrid" class="occasion-grid"></div>
+
+        <div class="sub-label">Pick a color theme</div>
+        <div id="themeGrid" class="theme-grid"></div>
+      </section>
+
+      <!-- STEP 3: Details & Tone -->
+      <section class="wizard-step" data-step="3">
+        <div class="step-title-block">
+          <h1>Personalize your details</h1>
+          <p>Edit the text that appears on your videos, collages, and social captions.</p>
+        </div>
+
+        <div class="form-grid">
+          <div>
+            <label class="field-label" for="titleInput">Event Title</label>
+            <input type="text" id="titleInput" class="text-input" placeholder="e.g. 10th Convocation" />
+          </div>
+          <div>
+            <label class="field-label" for="eyebrowInput">Badge / Label</label>
+            <input type="text" id="eyebrowInput" class="text-input" placeholder="e.g. Class of 2026" />
+          </div>
+          <div>
+            <label class="field-label" for="orgInput">University / Company / Venue</label>
+            <input type="text" id="orgInput" class="text-input" placeholder="e.g. Sharda University" />
+          </div>
+          <div>
+            <label class="field-label" for="dateInput">Date</label>
+            <input type="text" id="dateInput" class="text-input" placeholder="e.g. December 6, 2026" />
+          </div>
+          <div>
+            <label class="field-label" for="nameInput">Your Name (optional)</label>
+            <input type="text" id="nameInput" class="text-input" placeholder="Shown on LinkedIn banner / caption" />
+          </div>
+          <div>
+            <label class="field-label" for="toneSelect">Caption Tone</label>
+            <select id="toneSelect" class="text-input">
+              <option value="celebratory">Celebratory &amp; Warm</option>
+              <option value="formal">Formal / Executive (LinkedIn)</option>
+              <option value="fun">Fun &amp; Casual (IG / Snap)</option>
+              <option value="minimal">Short &amp; Minimal</option>
+            </select>
+          </div>
+          <div class="full-span">
+            <label class="field-label" for="subtitleInput">Tagline / Subtitle</label>
+            <input type="text" id="subtitleInput" class="text-input" placeholder="A chapter closed, a new journey begins." />
+          </div>
+        </div>
+      </section>
+
+      <!-- STEP 4: Output Platforms -->
+      <section class="wizard-step" data-step="4">
+        <div class="step-title-block row-between">
+          <div>
+            <h1>Where do you want to post?</h1>
+            <p>Choose the formats you need — everything downloads together as one ZIP.</p>
+          </div>
+          <div class="quick-actions">
+            <button type="button" class="link-btn" id="selectAllBtn">Select All</button>
+            <button type="button" class="link-btn" id="selectFastBtn">Images Only</button>
+          </div>
+        </div>
+
+        <div id="outputGrid" class="output-grid"></div>
+      </section>
+
+      <!-- Error Bar -->
+      <div id="errorBox" class="error-box hidden"></div>
+
+      <!-- Wizard Footer Navigation -->
+      <div class="wizard-nav" id="wizardNav">
+        <button type="button" id="backBtn" class="btn-ghost hidden">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>Back</span>
+        </button>
+        <div class="nav-spacer"></div>
+        <button type="button" id="nextBtn" class="btn-primary">
+          <span>Next Step</span>
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+        <button type="submit" id="generateBtn" class="btn-primary hidden">
+          <span>Generate Pack</span>
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
+        </button>
+      </div>
+    </form>
+
+    <!-- PROGRESS PANEL -->
+    <section id="progressSection" class="wizard-card hidden">
+      <div class="progress-head">
+        <div>
+          <h2>Building your social media pack</h2>
+          <p id="progressMessage">Initializing…</p>
+        </div>
+        <div class="progress-pct" id="progressPct">5%</div>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 5%"></div>
+      </div>
+    </section>
+
+    <!-- RESULTS STUDIO -->
+    <section id="resultsSection" class="wizard-card hidden">
+      <div class="results-head">
+        <div>
+          <h2>Your content pack is ready</h2>
+          <p id="resultsMeta">All assets tailored to your occasion and theme.</p>
+        </div>
+        <div class="results-actions">
+          <a id="downloadZipBtn" class="btn-primary" href="#" download>
+            <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span>Download All (ZIP)</span>
+          </a>
+          <button type="button" class="btn-ghost" id="startNewBtn">Create Another</button>
+        </div>
+      </div>
+
+      <h3 class="section-sub">Generated Videos &amp; Graphics</h3>
+      <div id="assetsGrid" class="assets-grid"></div>
+
+      <h3 class="section-sub" style="margin-top:32px;">Ready-to-Post Captions</h3>
+      <div class="caption-tabs" id="captionTabs"></div>
+      <div class="caption-box">
+        <pre id="captionText"></pre>
+        <button type="button" id="copyCaptionBtn" class="btn-copy">Copy Caption</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    MomentCraft Studio • Runs locally with H.264 video &amp; HEIC support.
+  </footer>
+
+  <script src="/static/app.js?v=5"></script>
+</body>
+</html>

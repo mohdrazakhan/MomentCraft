@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Viewfinder corners -->
+  <path d="M18 42V28C18 22.477 22.477 18 28 18H42" stroke="#141524" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M78 18H92C97.523 18 102 22.477 102 28V42" stroke="#141524" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M102 78V92C102 97.523 97.523 102 92 102H78" stroke="#141524" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M42 102H28C22.477 102 18 97.523 18 92V78" stroke="#141524" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Coral 4-point sparkle -->
+  <path d="M60 32C62 48 72 58 88 60C72 62 62 72 60 88C58 72 48 62 32 60C48 58 58 48 60 32Z" fill="#FA5D43"/>
+</svg>

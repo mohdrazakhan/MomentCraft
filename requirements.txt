@@ -1,0 +1,11 @@
+fastapi>=0.110.0
+uvicorn>=0.27.0
+python-multipart>=0.0.9
+pydantic>=2.6.0
+pillow>=10.0.0
+pillow-heif>=0.16.0
+opencv-python>=4.9.0
+numpy>=1.26.0
+requests>=2.31.0
+# Optional (recommended for large public Google Drive folders with >50 files):
+# gdown>=5.1.0
